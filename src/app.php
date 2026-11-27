@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../support.php';
 
 const APP_ROOT = __DIR__ . '/..';
 const MOBILE_SESSION_LIFETIME = 2592000;
@@ -534,7 +535,7 @@ function icon(string $name,int $size=20): string {
 function nav_item(string $href,string $label,string $iconName,string $active): string { $on=$active===$href||($href!=='/dashboard'&&str_starts_with($active,$href));return '<a href="'.$href.'" class="nav-item '.($on?'active':'').'">'.icon($iconName).'<span>'.e($label).'</span></a>'; }
 function render(string $title,string $content,array $options=[]): void {
     $user=current_user();$path=request_path();$minimal=$options['minimal']??false;$flashes=take_flashes();
-    $footer='<footer class="site-footer"><p><span>&copy; '.date('Y').' HeliosTracker</span><span class="footer-contacts"><a href="mailto:mariuserbanica@proton.me">mariuserbanica@proton.me</a><i>&middot;</i><a href="https://mariusserbanica.co.uk" target="_blank" rel="noopener noreferrer">mariusserbanica.co.uk</a></span></p></footer>';
+    $footer=app_coffee_support_html('Helios', '/assets/support.css?v=20261127') . '<footer class="site-footer"><p><span>&copy; '.date('Y').' HeliosTracker</span><span class="footer-contacts"><a href="mailto:mariuserbanica@proton.me">mariuserbanica@proton.me</a><i>&middot;</i><a href="https://mariusserbanica.co.uk" target="_blank" rel="noopener noreferrer">mariusserbanica.co.uk</a></span></p></footer>';
     header('Content-Type: text/html; charset=UTF-8');header("Content-Security-Policy: default-src 'self'; connect-src 'self' https://appstore.quantumnet.space; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');header('Referrer-Policy: strict-origin-when-cross-origin');
     $bodyAttrs=$user&&(int)($user['mobile_biometric_enabled']??0)===1?' data-mobile-session-lock data-mobile-lock-csrf="'.e(csrf_token()).'"':'';
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f172a"><title>'.e($title).' · HeliosTracker</title><link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon.png?v=2"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2"><link rel="stylesheet" href="/assets/app.css?v=17"></head><body'.$bodyAttrs.'>';
